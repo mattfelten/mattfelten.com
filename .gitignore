@@ -25,3 +25,6 @@ src/layouts/favicon.html
 
 # Netlify specific
 .netlify/
+
+# generated resume PDFs (scripts/resume-pdfs.mjs)
+public/resume/

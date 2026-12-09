@@ -68,6 +68,10 @@ By hand: open `/resume?phone` in Chrome, press Cmd-P, and check the preview says
 
 `astro dev` runs as a background daemon. Stop it with `npx astro dev stop` before restarting it with different env vars, or you will keep testing the old server.
 
+## PDFs
+
+Every deploy prints each variant to `/resume/<variant>.pdf` (e.g. `/resume/design-engineer.pdf`). `scripts/resume-pdfs.mjs` runs before `astro build` (the `resume:pdfs` step in `npm run build`): it starts the dev server, prints each variant with Playwright Chromium and writes to `public/resume/` (gitignored). PDFs use the page defaults, so no phone unless `RESUME_SHOW_PHONE=true`. `netlify.toml` sends `X-Robots-Tag: noindex` on `/resume/*`. If Chromium can't run, the script warns and the build carries on without PDFs. A new variant needs adding to `VARIANTS` in the script.
+
 ## How it works (don't break these)
 
 - **Sizes are Figma units.** Everything in `Resume.astro` is `calc(N * var(--u))`, where N is the size in the Figma file (zfvWcmnVN7pAwZ0eNg7nD7, node 2275:98). In print 1u = 1pt on a 593×792pt page, the frame's own Figma PDF export size. On screen `--u` scales with the viewport. Keep new sizes in Figma units.
