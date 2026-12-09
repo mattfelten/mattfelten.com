@@ -38,7 +38,7 @@ Schemas are defined in `src/content/config.ts`.
 
 ### Decks
 
-Private, unlisted Reveal.js presentations at `/decks/<folder>`, built from `src/pages/decks/`. Before working on a deck, read `src/decks/CLAUDE.md`.
+Private, unlisted Reveal.js presentations at `/decks/<folder>`. Routes live in `src/pages/decks/<date>-<slug>/`; the shared shell and templates live in `src/decks/` (alias `@decks`). **Before working on any deck, read `src/decks/CLAUDE.md`.**
 
 Astro publishes every `.md` file under `src/pages/` as a page, so notes like `CLAUDE.md` live outside it (`src/decks/`, `src/resume/`).
 
