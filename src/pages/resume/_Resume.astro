@@ -1,0 +1,554 @@
+---
+/**
+ * One-page resume, built 1:1 from the Resume Figma frame (593 x 792).
+ *
+ * Every measurement is written in Figma units through `--u`:
+ *   - print: 1u = 1pt, on a 593pt x 792pt page (the same page size Figma's
+ *     own PDF export of the frame produces)
+ *   - screen: 1u scales with the viewport, capped at 1.5px
+ *   - small screens: the layout reflows into a single readable column
+ */
+
+import favicons from '@layouts/favicon.html?raw';
+
+import '@assets/fonts/nudica-resume.css';
+
+import {
+	contact,
+	jobs,
+	name,
+	previousCompanies,
+	tagline,
+	variants,
+	type ResumeVariant,
+} from './_resume';
+
+interface Props {
+	variant: ResumeVariant;
+	/** Formatted phone number, or undefined to leave it off */
+	phone?: string;
+	/** Query string to keep on the variant links, e.g. "phone" */
+	keepQuery?: string;
+}
+
+const { variant, phone, keepQuery } = Astro.props;
+const title = `${name} Resume (${variant.role})`;
+const hrefFor = (v: ResumeVariant) => {
+	const query = new URLSearchParams(keepQuery);
+	query.set('title', v.slug);
+	// URLSearchParams writes a bare flag as "phone=": drop the "=" for tidiness
+	return `/resume?${query.toString().replace(/=(?=&|$)/g, '')}`;
+};
+---
+
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>{title}</title>
+		<meta name="robots" content="noindex, nofollow" />
+		<meta name="referrer" content="no-referrer" />
+		<Fragment set:html={favicons} />
+	</head>
+	<body>
+		<nav class="toolbar" aria-label="Resume options">
+			<a class="back" href="/">← mattfelten.com</a>
+			<div class="variants">
+				{
+					variants.map(v => (
+						<a
+							href={hrefFor(v)}
+							aria-current={
+								v.slug === variant.slug ? 'page' : undefined
+							}
+						>
+							{v.role}
+						</a>
+					))
+				}
+			</div>
+			<button type="button" class="download" data-print>
+				Download PDF
+			</button>
+		</nav>
+
+		<main class="sheet">
+			<header
+				class="masthead"
+				style={`--header-gap: ${variant.headerGap ?? 88}`}
+			>
+				<div class="intro">
+					<h1 class="name">{name}</h1>
+					<p class="tagline">{tagline(variant.role)}</p>
+				</div>
+				<address class="contact">
+					<span>{contact.location}</span>
+					{
+						phone && (
+							<a href={`tel:+1${phone.replace(/\D/g, '')}`}>
+								{phone}
+							</a>
+						)
+					}
+					<a
+						class="underline"
+						href={`mailto:${contact.email}`}
+						data-obfuscation="0">{contact.email}</a
+					>
+					<a class="underline" href={contact.websiteUrl}
+						>{contact.website}</a
+					>
+				</address>
+			</header>
+
+			<section class="experience" aria-labelledby="experience-heading">
+				<h2 id="experience-heading">Experience</h2>
+				<ol class="jobs">
+					{
+						jobs.map(job => (
+							<li class="job">
+								<div class="job-meta">
+									<p class="company">{job.company}</p>
+									<p class="dates">{job.dates}</p>
+								</div>
+								<div class="job-body">
+									<div class="title-row">
+										<h3 class="title">{job.title}</h3>
+										{job.badge && (
+											<span class="badge">
+												{job.badge}
+											</span>
+										)}
+									</div>
+									<ul class="bullets">
+										{job.bullets.map(bullet => (
+											<li>{bullet}</li>
+										))}
+									</ul>
+								</div>
+							</li>
+						))
+					}
+				</ol>
+			</section>
+
+			<p class="previous">
+				Previous ten years spent as a designer at{' '}
+				{
+					previousCompanies.map((company, i) => (
+						<>
+							<span class="previous-company">{company}</span>
+							{i < previousCompanies.length - 2 && ', '}
+							{i === previousCompanies.length - 2 && ', and '}
+						</>
+					))
+				}
+			</p>
+		</main>
+
+		<script>
+			document
+				.querySelector('[data-print]')
+				?.addEventListener('click', () => window.print());
+		</script>
+	</body>
+</html>
+
+<style is:global>
+	@page {
+		size: 593pt 792pt;
+		margin: 0;
+	}
+</style>
+
+<style>
+	/* ---------- tokens (from the Figma file) ---------- */
+	html {
+		--u: min(1.5px, calc((100vw - 48px) / 593));
+		--strong: #111827;
+		--default: #374151;
+		--subdued: #6b7280;
+		--weak: #9ca3af;
+		--pill: #f3f4f6;
+		--accent: #3ddfc2;
+
+		-webkit-text-size-adjust: 100%;
+		text-size-adjust: 100%;
+		-webkit-print-color-adjust: exact;
+		print-color-adjust: exact;
+	}
+
+	body {
+		margin: 0;
+		padding: 24px 24px 64px;
+		background: #e5e7eb;
+		font-family:
+			'Nudica Resume Auto',
+			-apple-system,
+			system-ui,
+			BlinkMacSystemFont,
+			'Segoe UI',
+			Roboto,
+			'Helvetica Neue',
+			Arial,
+			sans-serif;
+		font-kerning: normal;
+		-webkit-font-smoothing: antialiased;
+		-moz-osx-font-smoothing: grayscale;
+	}
+
+	*,
+	*::before,
+	*::after {
+		box-sizing: border-box;
+	}
+
+	h1,
+	h2,
+	h3,
+	p,
+	ol,
+	ul,
+	address {
+		margin: 0;
+		padding: 0;
+		font-style: normal;
+	}
+
+	ol,
+	ul {
+		list-style: none;
+	}
+
+	a {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	/* ---------- toolbar (screen only) ---------- */
+	.toolbar {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px 24px;
+		width: calc(593 * var(--u));
+		margin: 0 auto 16px;
+		font-size: 14px;
+		line-height: 20px;
+		color: var(--default);
+	}
+
+	.toolbar a:hover {
+		color: var(--strong);
+	}
+
+	.back {
+		color: var(--subdued);
+	}
+
+	.variants {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 4px;
+	}
+
+	.variants a {
+		padding: 4px 10px;
+		border-radius: 999px;
+	}
+
+	.variants a[aria-current='page'] {
+		background: #fff;
+		color: var(--strong);
+		font-weight: 500;
+	}
+
+	.download {
+		padding: 6px 14px;
+		border: 0;
+		border-radius: 999px;
+		background: var(--strong);
+		color: #fff;
+		font: inherit;
+		font-weight: 500;
+		cursor: pointer;
+	}
+
+	.download:hover {
+		background: #000;
+	}
+
+	.toolbar :focus-visible {
+		outline: 2px solid var(--accent);
+		outline-offset: 2px;
+	}
+
+	/* ---------- the sheet: 593 x 792, padding 24, gap 24 ---------- */
+	.sheet {
+		display: flex;
+		flex-direction: column;
+		gap: calc(24 * var(--u));
+		width: calc(593 * var(--u));
+		min-height: calc(792 * var(--u));
+		margin: 0 auto;
+		padding: calc(24 * var(--u));
+		background: #fff;
+		box-shadow:
+			0 1px 3px rgb(0 0 0 / 0.08),
+			0 12px 32px rgb(0 0 0 / 0.08);
+	}
+
+	/* Header: intro fills, contact hugs, 88 gap, vertically centered */
+	.masthead {
+		display: flex;
+		align-items: center;
+		gap: calc(var(--header-gap) * var(--u));
+	}
+
+	.intro {
+		display: flex;
+		flex: 1 1 0;
+		flex-direction: column;
+		gap: calc(4 * var(--u));
+		min-width: 0;
+	}
+
+	.name {
+		font-size: calc(20 * var(--u));
+		line-height: calc(28 * var(--u));
+		/* Figma asks for Nudica SemiBold, which isn't installed in the file, so
+		   Figma renders Medium. Match what the design actually shows. */
+		font-weight: 500;
+		color: var(--strong);
+		/* Figma draws this with a fallback face that sits lower */
+		position: relative;
+		top: calc(1.25 * var(--u));
+	}
+
+	.name,
+	.tagline {
+		font-family: 'Nudica Resume', sans-serif;
+	}
+
+	.tagline {
+		font-size: calc(12 * var(--u));
+		line-height: calc(16 * var(--u));
+		font-weight: 400;
+		color: var(--default);
+	}
+
+	.contact {
+		display: flex;
+		flex: none;
+		flex-direction: column;
+		align-items: flex-end;
+		gap: calc(2 * var(--u));
+		font-size: calc(8 * var(--u));
+		line-height: calc(10 * var(--u));
+		color: var(--subdued);
+		text-align: right;
+		white-space: nowrap;
+	}
+
+	/* 1u accent stroke on the bottom edge, inside the 10u box */
+	.contact .underline {
+		box-shadow: inset 0 calc(-1 * var(--u)) 0 var(--accent);
+	}
+
+	.contact a:hover {
+		color: var(--strong);
+	}
+
+	/* Experience: label, 8 gap, jobs list with 16 gap */
+	.experience {
+		display: flex;
+		flex-direction: column;
+		gap: calc(8 * var(--u));
+	}
+
+	.experience h2 {
+		font-size: calc(9 * var(--u));
+		line-height: calc(11 * var(--u));
+		font-weight: 400;
+		color: var(--weak);
+	}
+
+	.jobs {
+		display: flex;
+		flex-direction: column;
+		gap: calc(16 * var(--u));
+	}
+
+	.job {
+		display: flex;
+		gap: calc(32 * var(--u));
+		break-inside: avoid;
+	}
+
+	.job-meta {
+		display: flex;
+		flex: none;
+		flex-direction: column;
+		gap: calc(6 * var(--u));
+		width: calc(128 * var(--u));
+	}
+
+	.company {
+		font-size: calc(10 * var(--u));
+		line-height: calc(12 * var(--u));
+		font-weight: 500;
+		color: var(--strong);
+	}
+
+	.dates {
+		font-size: calc(9 * var(--u));
+		line-height: calc(11 * var(--u));
+		font-weight: 400;
+		color: var(--subdued);
+	}
+
+	.job-body {
+		display: flex;
+		flex: 1 1 0;
+		flex-direction: column;
+		gap: calc(4 * var(--u));
+		min-width: 0;
+	}
+
+	.title-row {
+		display: flex;
+		align-items: center;
+		gap: calc(8 * var(--u));
+	}
+
+	.title {
+		font-size: calc(10 * var(--u));
+		line-height: calc(12 * var(--u));
+		font-weight: 500;
+		color: var(--strong);
+	}
+
+	.badge {
+		flex: none;
+		padding: calc(1 * var(--u)) calc(4 * var(--u));
+		border-radius: calc(4 * var(--u));
+		background: var(--pill);
+		font-size: calc(7 * var(--u));
+		line-height: calc(11 * var(--u));
+		font-weight: 500;
+		letter-spacing: calc(0.21 * var(--u));
+		color: var(--weak);
+		white-space: nowrap;
+	}
+
+	.bullets {
+		display: flex;
+		flex-direction: column;
+		gap: calc(4 * var(--u));
+		font-size: calc(10 * var(--u));
+		line-height: calc(12 * var(--u));
+		font-weight: 400;
+		color: var(--default);
+	}
+
+	.bullets li {
+		position: relative;
+		padding-left: calc(15 * var(--u));
+	}
+
+	.bullets li::before {
+		content: '';
+		position: absolute;
+		top: calc(5.25 * var(--u));
+		left: calc(5.75 * var(--u));
+		width: calc(3 * var(--u));
+		height: calc(3 * var(--u));
+		border-radius: 50%;
+		background: currentColor;
+	}
+
+	.previous {
+		font-size: calc(8 * var(--u));
+		line-height: calc(10 * var(--u));
+		font-weight: 400;
+		color: var(--weak);
+	}
+
+	.previous-company {
+		font-weight: 500;
+		color: var(--default);
+	}
+
+	/* ---------- small screens: reflow into one readable column ---------- */
+	@media screen and (max-width: 640px) {
+		html {
+			--u: 1.6px;
+		}
+
+		body {
+			padding: 16px 0 48px;
+			background: #fff;
+		}
+
+		.toolbar {
+			width: auto;
+			padding: 0 16px;
+		}
+
+		.sheet {
+			width: auto;
+			min-height: 0;
+			padding: calc(10 * var(--u));
+			box-shadow: none;
+		}
+
+		.masthead {
+			flex-direction: column;
+			align-items: flex-start;
+			gap: calc(12 * var(--u));
+		}
+
+		.contact {
+			align-items: flex-start;
+			text-align: left;
+		}
+
+		.job {
+			flex-direction: column;
+			gap: calc(8 * var(--u));
+		}
+
+		.job-meta {
+			width: auto;
+			gap: calc(2 * var(--u));
+		}
+
+		.title-row {
+			flex-wrap: wrap;
+		}
+	}
+
+	/* ---------- print / Save as PDF: 1u = 1pt on a 593 x 792pt page ---------- */
+	@media print {
+		html {
+			--u: 1pt;
+		}
+
+		body {
+			padding: 0;
+			background: #fff;
+		}
+
+		.toolbar {
+			display: none;
+		}
+
+		.sheet {
+			width: calc(593 * var(--u));
+			min-height: 0;
+			margin: 0;
+			box-shadow: none;
+		}
+	}
+</style>
