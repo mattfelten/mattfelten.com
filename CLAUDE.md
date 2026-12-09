@@ -36,6 +36,12 @@ Schemas are defined in `src/content/config.ts`.
 
 `/resume` is a one-page, print-to-PDF resume built 1:1 from Figma: unlisted, unindexable, phone number off by default. Job history comes from the `roles` collection. Before changing it, read `src/resume/CLAUDE.md`.
 
+### Decks
+
+Private, unlisted Reveal.js presentations at `/decks/<folder>`, built from `src/pages/decks/`. Before working on a deck, read `src/decks/CLAUDE.md`.
+
+Astro publishes every `.md` file under `src/pages/` as a page, so notes like `CLAUDE.md` live outside it (`src/decks/`, `src/resume/`).
+
 ### Layout Hierarchy
 
 `html.astro` → `default.astro` → page-specific layouts (e.g., `prose.astro` for articles)
