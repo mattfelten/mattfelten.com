@@ -298,6 +298,16 @@ const phoneHref = `/resume?title=${variant.slug}&${phone ? 'phone=0' : 'phone'}`
 		--weak: #9ca3af;
 		--pill: #f3f4f6;
 		--accent: #3ddfc2;
+		--page: #e5e7eb;
+		--paper: #fff;
+		--line: #e5e7eb;
+		--paper-shadow:
+			0 1px 3px rgb(0 0 0 / 0.08), 0 12px 32px rgb(0 0 0 / 0.08);
+		--palette-shadow:
+			0 4px 12px rgb(0 0 0 / 0.08), 0 24px 48px rgb(0 0 0 / 0.16);
+		--backdrop: rgb(17 24 39 / 0.2);
+
+		color-scheme: light dark;
 
 		-webkit-text-size-adjust: 100%;
 		text-size-adjust: 100%;
@@ -308,7 +318,7 @@ const phoneHref = `/resume?title=${variant.slug}&${phone ? 'phone=0' : 'phone'}`
 	body {
 		margin: 0;
 		padding: 24px 24px 64px;
-		background: #e5e7eb;
+		background: var(--page);
 		font-family:
 			'Nudica Resume Auto',
 			-apple-system,
@@ -357,26 +367,24 @@ const phoneHref = `/resume?title=${variant.slug}&${phone ? 'phone=0' : 'phone'}`
 		width: min(420px, calc(100vw - 32px));
 		margin: 18vh auto auto;
 		padding: 8px;
-		border: 1px solid #e5e7eb;
+		border: 1px solid var(--line);
 		border-radius: 12px;
-		background: #fff;
+		background: var(--paper);
 		color: var(--default);
-		box-shadow:
-			0 4px 12px rgb(0 0 0 / 0.08),
-			0 24px 48px rgb(0 0 0 / 0.16);
+		box-shadow: var(--palette-shadow);
 		font-size: 14px;
 		line-height: 20px;
 	}
 
 	.palette::backdrop {
-		background: rgb(17 24 39 / 0.2);
+		background: var(--backdrop);
 	}
 
 	.palette-input {
 		width: 100%;
 		padding: 8px 10px 12px;
 		border: 0;
-		border-bottom: 1px solid #e5e7eb;
+		border-bottom: 1px solid var(--line);
 		outline: none;
 		background: none;
 		color: var(--strong);
@@ -429,7 +437,7 @@ const phoneHref = `/resume?title=${variant.slug}&${phone ? 'phone=0' : 'phone'}`
 	.palette-divider {
 		height: 1px;
 		margin: 6px 4px;
-		background: #e5e7eb;
+		background: var(--line);
 	}
 
 	/* ---------- the sheet: 593 x 792, padding 24, gap 24 ---------- */
@@ -441,10 +449,8 @@ const phoneHref = `/resume?title=${variant.slug}&${phone ? 'phone=0' : 'phone'}`
 		min-height: calc(792 * var(--u));
 		margin: 0 auto;
 		padding: calc(24 * var(--u));
-		background: #fff;
-		box-shadow:
-			0 1px 3px rgb(0 0 0 / 0.08),
-			0 12px 32px rgb(0 0 0 / 0.08);
+		background: var(--paper);
+		box-shadow: var(--paper-shadow);
 	}
 
 	/* Header: intro fills, contact hugs, 88 gap, vertically centered */
@@ -628,6 +634,24 @@ const phoneHref = `/resume?title=${variant.slug}&${phone ? 'phone=0' : 'phone'}`
 		color: var(--default);
 	}
 
+	/* ---------- dark mode: screen only, print always stays light ---------- */
+	@media screen and (prefers-color-scheme: dark) {
+		html {
+			--strong: #f9fafb;
+			--default: #d1d5db;
+			--subdued: #9ca3af;
+			--weak: #6b7280;
+			--pill: #262626;
+			--accent: #00e0b8;
+			--page: #000;
+			--paper: #111;
+			--line: #2a2a2a;
+			--paper-shadow: 0 0 0 1px #1f1f1f;
+			--palette-shadow: 0 0 0 1px #262626, 0 24px 48px rgb(0 0 0 / 0.6);
+			--backdrop: rgb(0 0 0 / 0.6);
+		}
+	}
+
 	/* ---------- small screens: reflow into one readable column ---------- */
 	@media screen and (max-width: 640px) {
 		html {
@@ -636,7 +660,7 @@ const phoneHref = `/resume?title=${variant.slug}&${phone ? 'phone=0' : 'phone'}`
 
 		body {
 			padding: 16px 0 48px;
-			background: #fff;
+			background: var(--paper);
 		}
 
 		.sheet {
@@ -676,6 +700,7 @@ const phoneHref = `/resume?title=${variant.slug}&${phone ? 'phone=0' : 'phone'}`
 	@media print {
 		html {
 			--u: 1pt;
+			color-scheme: light;
 		}
 
 		body {
