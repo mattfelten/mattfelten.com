@@ -36,6 +36,7 @@ Schemas are defined in `src/content/config.ts`.
 
 `/resume` is a 1:1 build of the Resume Figma file, designed to be printed to PDF from the browser (Chrome is the reference). It is unlisted (nothing links to it) and unindexable (`X-Robots-Tag` header + robots meta), and rendered on request (`prerender = false`) so the phone number is only sent when asked for.
 
+- No visible controls: a hidden Cmd-K / Ctrl-K palette switches title, toggles the phone and prints to PDF. It just navigates to the URL params below.
 - `?title=<slug>` swaps the headline role (`variants` in `src/pages/resume/_resume.ts`); `?phone` shows the phone, `?phone=0` hides it.
 - Netlify env vars: `RESUME_PHONE` (the number, never committed), `RESUME_SHOW_PHONE=true` (phone on by default), `RESUME_TITLE` (default title slug).
 
