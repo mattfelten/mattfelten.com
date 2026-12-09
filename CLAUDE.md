@@ -21,16 +21,26 @@ Content lives in `src/content/` and uses Astro's Content Collections API with Zo
 - **work/** - Case studies (MDX with cover images, `featured` flag for homepage)
 - **projects/** - External project links with descriptions
 - **posts/** - Blog articles (Markdown)
-- **roles/** - Work history entries
+- **roles/** - Work history entries (also the source for /resume)
 - **speaking/** - Speaking engagements with redirect URLs
 
 Schemas are defined in `src/content/config.ts`.
 
 ### Page Routing
 
-- Static pages in `src/pages/` (index, resume, gallery)
+- Static pages in `src/pages/` (index, gallery); `/resume` is rendered on request
 - Dynamic routes use `[slug].astro` pattern with `getStaticPaths()`
 - Content-driven pages at `/work/[slug]`, `/posts/[slug]`, `/newsletter/[slug]`, `/projects/[slug]`
+
+### Resume
+
+`/resume` is a one-page, print-to-PDF resume built 1:1 from Figma: unlisted, unindexable, phone number off by default. Job history comes from the `roles` collection. Before changing it, read `src/resume/CLAUDE.md`.
+
+### Decks
+
+Private, unlisted Reveal.js presentations at `/decks/<folder>`, built from `src/pages/decks/`. Before working on a deck, read `src/decks/CLAUDE.md`.
+
+Astro publishes every `.md` file under `src/pages/` as a page, so notes like `CLAUDE.md` live outside it (`src/decks/`, `src/resume/`).
 
 ### Layout Hierarchy
 

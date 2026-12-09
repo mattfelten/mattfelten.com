@@ -1,29 +1,45 @@
 ---
-import { getCollection } from 'astro:content';
+/**
+ * /resume: unlisted (nothing links here) and unindexable (noindex header and
+ * meta tag). Rendered on request so the phone number is only ever sent when
+ * someone asks for it.
+ *
+ *   ?title=<slug>   pick the headline role (see `variants` in src/resume/resume.ts)
+ *   ?phone          show the phone number; ?phone=0 hides it
+ *
+ * Build flags (Netlify environment variables):
+ *   RESUME_PHONE       the number itself, e.g. "(555) 555-5555". Never in git.
+ *   RESUME_SHOW_PHONE  "true" to show the phone by default
+ *   RESUME_TITLE       default title slug, e.g. "designer"
+ */
 
-import Layout from '@layouts/default.astro';
+import { defaultVariant, variants } from '../../resume/resume';
+import Resume from '../../resume/Resume.astro';
 
-import Job from './_Job.astro';
+export const prerender = false;
 
-const roles = (await getCollection('roles')).sort(
-	(a, b) => b.data.start.valueOf() - a.data.start.valueOf(),
-);
+const env = (key: string): string | undefined =>
+	import.meta.env[key] || process.env[key] || undefined;
+
+const flag = (value: string | null | undefined) =>
+	value != null && !['0', 'false', 'no', 'off'].includes(value.toLowerCase());
+
+const params = Astro.url.searchParams;
+
+const titleSlug = params.get('title') ?? env('RESUME_TITLE');
+const variant = variants.find(v => v.slug === titleSlug) ?? defaultVariant;
+
+const showPhone = params.has('phone')
+	? flag(params.get('phone'))
+	: flag(env('RESUME_SHOW_PHONE') ?? null);
+const phone = showPhone ? env('RESUME_PHONE') : undefined;
+
+Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow');
+Astro.response.headers.set('Referrer-Policy', 'no-referrer');
+// Responses differ by query string and may carry the phone: keep them out of shared caches.
+Astro.response.headers.set('Cache-Control', 'private, no-store');
+
+const keepQuery = params.has('phone') ? `phone=${params.get('phone')}` : '';
 ---
 
-<Layout>
-	<section
-		class="line-length-lg mt-7 space-y-2 text-3xl leading-snug lg:space-y-1"
-	>
-		<p>
-			Design leader with over 15 years of experience based in Los Angeles.
-			Specializes in building thoughtful teams who solve
-			technologically-complex problems through collaboration, data,
-			research, and hard work.
-		</p>
-	</section>
-	<section>
-		<ol class="space-y-5">
-			{roles.map(job => <Job job={job} />)}
-		</ol>
-	</section>
-</Layout>
+<Resume variant={variant} phone={phone} keepQuery={keepQuery} />
