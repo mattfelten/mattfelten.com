@@ -4,7 +4,7 @@
  * meta tag). Rendered on request so the phone number is only ever sent when
  * someone asks for it.
  *
- *   ?title=<slug>   pick the headline role (see `variants` in _resume.ts)
+ *   ?title=<slug>   pick the headline role (see `variants` in src/resume/resume.ts)
  *   ?phone          show the phone number; ?phone=0 hides it
  *
  * Build flags (Netlify environment variables):
@@ -13,8 +13,8 @@
  *   RESUME_TITLE       default title slug, e.g. "designer"
  */
 
-import { defaultVariant, variants } from './_resume';
-import Resume from './_Resume.astro';
+import { defaultVariant, variants } from '../../resume/resume';
+import Resume from '../../resume/Resume.astro';
 
 export const prerender = false;
 

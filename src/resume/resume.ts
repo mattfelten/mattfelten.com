@@ -4,8 +4,8 @@
  * every line except the role in the tagline, so each variant is just a role.
  *
  * Job history comes from the `roles` content collection (src/content/roles),
- * so it can be reused elsewhere. Roles with `resume: true` are shown in full;
- * the rest are listed by company name at the bottom.
+ * so it can be reused elsewhere. The newest FULL_ROLES roles are shown in
+ * full; the rest are listed by company name at the bottom.
  */
 
 import { getCollection, type CollectionEntry } from 'astro:content';
@@ -74,18 +74,21 @@ export const formatDates = ({ start, end }: CollectionEntry<'roles'>['data']) =>
 export const formatAdditionalRoles = (count: number) =>
 	`${count} additional ${count === 1 ? 'role' : 'roles'}`;
 
+/**
+ * How many of the newest roles are shown in full. This is as many as fit on
+ * one printed page: raise it only if the PDF still comes out as one page
+ * (see src/resume/CLAUDE.md).
+ */
+export const FULL_ROLES = 4;
+
 /** All roles, newest first, split into the ones shown in full and the rest. */
 export const getRoles = async () => {
 	const roles = (await getCollection('roles')).sort(
 		(a, b) => b.data.start.valueOf() - a.data.start.valueOf(),
 	);
-	const featured = roles.filter(role => role.data.resume);
+	const featured = roles.slice(0, FULL_ROLES);
 	const previousCompanies = [
-		...new Set(
-			roles
-				.filter(role => !role.data.resume)
-				.map(role => role.data.company),
-		),
+		...new Set(roles.slice(FULL_ROLES).map(role => role.data.company)),
 	];
 	return { featured, previousCompanies };
 };

@@ -63,8 +63,6 @@ export const collections = {
 			description: z.string().optional(),
 			end: z.date().optional(),
 			role: z.string(),
-			/** Show this role in full on /resume (others are listed by name) */
-			resume: z.boolean().optional(),
 			start: z.date(),
 			website: z.string().optional(),
 		}),

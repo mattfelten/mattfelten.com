@@ -28,22 +28,13 @@ Schemas are defined in `src/content/config.ts`.
 
 ### Page Routing
 
-- Static pages in `src/pages/` (index, resume, gallery)
+- Static pages in `src/pages/` (index, gallery); `/resume` is rendered on request
 - Dynamic routes use `[slug].astro` pattern with `getStaticPaths()`
 - Content-driven pages at `/work/[slug]`, `/posts/[slug]`, `/newsletter/[slug]`, `/projects/[slug]`
 
 ### Resume
 
-`/resume` is a 1:1 build of the Resume Figma file, designed to be printed to PDF from the browser (Chrome is the reference). It is unlisted (nothing links to it) and unindexable (`X-Robots-Tag` header + robots meta), and rendered on request (`prerender = false`) so the phone number is only sent when asked for.
-
-- Follows the OS light/dark setting on screen (`@media screen and (prefers-color-scheme: dark)`); print always uses the light palette.
-- On screen the resume floats on a full-width canvas (no page frame); a "See my work" button below it links home and never prints.
-- No visible controls: a hidden Cmd-K / Ctrl-K palette switches title, toggles the phone and prints to PDF. It just navigates to the URL params below.
-- Job history comes from the `roles` collection: `resume: true` shows a role in full (bullets = its MDX body, `additionalRoles` = the pill); every other role is listed by company at the bottom. Tagline, contact and variants live in `src/pages/resume/_resume.ts`.
-- `?title=<slug>` swaps the headline role (`variants` in `src/pages/resume/_resume.ts`); `?phone` shows the phone, `?phone=0` hides it.
-- Netlify env vars: `RESUME_PHONE` (the number, never committed), `RESUME_SHOW_PHONE=true` (phone on by default), `RESUME_TITLE` (default title slug).
-
-All sizes in `_Resume.astro` are Figma units via `--u` (1u = 1pt in print, on a 593x792pt page, which is the frame's Figma PDF export size).
+`/resume` is a one-page, print-to-PDF resume built 1:1 from Figma: unlisted, unindexable, phone number off by default. Job history comes from the `roles` collection. Before changing it, read `src/resume/CLAUDE.md`.
 
 ### Layout Hierarchy
 
