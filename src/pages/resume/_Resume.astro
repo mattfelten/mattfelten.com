@@ -363,6 +363,15 @@ const phoneHref = `/resume?title=${variant.slug}&${phone ? 'phone=0' : 'phone'}`
 		text-decoration: none;
 	}
 
+	/* ---------- screen-only UI ---------- */
+	/* The resume body uses 'Nudica Resume Auto', whose metrics push glyphs
+	   down to match Figma. UI controls use the plain hhea metrics so their
+	   text sits centered. */
+	.palette,
+	.see-work {
+		font-family: 'Nudica Resume', sans-serif;
+	}
+
 	/* ---------- options palette (Cmd-K, screen only) ---------- */
 	.palette {
 		width: min(420px, calc(100vw - 32px));
@@ -642,7 +651,8 @@ const phoneHref = `/resume?title=${variant.slug}&${phone ? 'phone=0' : 'phone'}`
 		gap: 10px;
 		width: max-content;
 		margin: 96px auto 0;
-		padding: 24px 48px;
+		/* 1px more on top: optically centers the caps (cap top to baseline) */
+		padding: 25px 48px 23px;
 		border-radius: 999px;
 		background: var(--strong);
 		color: var(--paper);
