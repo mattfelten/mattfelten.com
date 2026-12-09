@@ -128,6 +128,10 @@ const phoneHref = `/resume?title=${variant.slug}&${phone ? 'phone=0' : 'phone'}`
 			</p>
 		</main>
 
+		<a class="see-work" href="/"
+			>See my work <span aria-hidden="true">→</span></a
+		>
+
 		<dialog class="palette" data-palette aria-label="Resume options">
 			<input
 				type="text"
@@ -291,18 +295,15 @@ const phoneHref = `/resume?title=${variant.slug}&${phone ? 'phone=0' : 'phone'}`
 <style>
 	/* ---------- tokens (from the Figma file) ---------- */
 	html {
-		--u: min(1.5px, calc((100vw - 48px) / 593));
+		--u: min(1.75px, calc((100vw - 48px) / 593));
 		--strong: #111827;
 		--default: #374151;
 		--subdued: #6b7280;
 		--weak: #9ca3af;
 		--pill: #f3f4f6;
 		--accent: #3ddfc2;
-		--page: #e5e7eb;
 		--paper: #fff;
 		--line: #e5e7eb;
-		--paper-shadow:
-			0 1px 3px rgb(0 0 0 / 0.08), 0 12px 32px rgb(0 0 0 / 0.08);
 		--palette-shadow:
 			0 4px 12px rgb(0 0 0 / 0.08), 0 24px 48px rgb(0 0 0 / 0.16);
 		--backdrop: rgb(17 24 39 / 0.2);
@@ -317,8 +318,8 @@ const phoneHref = `/resume?title=${variant.slug}&${phone ? 'phone=0' : 'phone'}`
 
 	body {
 		margin: 0;
-		padding: 24px 24px 64px;
-		background: var(--page);
+		padding: 48px 24px 96px;
+		background: var(--paper);
 		font-family:
 			'Nudica Resume Auto',
 			-apple-system,
@@ -446,11 +447,10 @@ const phoneHref = `/resume?title=${variant.slug}&${phone ? 'phone=0' : 'phone'}`
 		flex-direction: column;
 		gap: calc(24 * var(--u));
 		width: calc(593 * var(--u));
-		min-height: calc(792 * var(--u));
+
 		margin: 0 auto;
 		padding: calc(24 * var(--u));
 		background: var(--paper);
-		box-shadow: var(--paper-shadow);
 	}
 
 	/* Header: intro fills, contact hugs, 88 gap, vertically centered */
@@ -634,6 +634,41 @@ const phoneHref = `/resume?title=${variant.slug}&${phone ? 'phone=0' : 'phone'}`
 		color: var(--default);
 	}
 
+	/* ---------- "See my work" (screen only, never printed) ---------- */
+	.see-work {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 10px;
+		width: max-content;
+		margin: 96px auto 0;
+		padding: 24px 48px;
+		border-radius: 999px;
+		background: var(--strong);
+		color: var(--paper);
+		font-size: 22px;
+		line-height: 28px;
+		font-weight: 500;
+		transition: transform 150ms ease;
+	}
+
+	.see-work span {
+		transition: transform 150ms ease;
+	}
+
+	.see-work:hover span {
+		transform: translateX(4px);
+	}
+
+	.see-work:active {
+		transform: scale(0.98);
+	}
+
+	.see-work:focus-visible {
+		outline: 2px solid var(--accent);
+		outline-offset: 3px;
+	}
+
 	/* ---------- dark mode: screen only, print always stays light ---------- */
 	@media screen and (prefers-color-scheme: dark) {
 		html {
@@ -643,10 +678,8 @@ const phoneHref = `/resume?title=${variant.slug}&${phone ? 'phone=0' : 'phone'}`
 			--weak: #6b7280;
 			--pill: #262626;
 			--accent: #00e0b8;
-			--page: #000;
 			--paper: #111;
 			--line: #2a2a2a;
-			--paper-shadow: 0 0 0 1px #1f1f1f;
 			--palette-shadow: 0 0 0 1px #262626, 0 24px 48px rgb(0 0 0 / 0.6);
 			--backdrop: rgb(0 0 0 / 0.6);
 		}
@@ -660,14 +693,12 @@ const phoneHref = `/resume?title=${variant.slug}&${phone ? 'phone=0' : 'phone'}`
 
 		body {
 			padding: 16px 0 48px;
-			background: var(--paper);
 		}
 
 		.sheet {
 			width: auto;
 			min-height: 0;
 			padding: calc(10 * var(--u));
-			box-shadow: none;
 		}
 
 		.masthead {
@@ -694,6 +725,11 @@ const phoneHref = `/resume?title=${variant.slug}&${phone ? 'phone=0' : 'phone'}`
 		.title-row {
 			flex-wrap: wrap;
 		}
+
+		.see-work {
+			width: auto;
+			margin: 64px 16px 0;
+		}
 	}
 
 	/* ---------- print / Save as PDF: 1u = 1pt on a 593 x 792pt page ---------- */
@@ -715,7 +751,8 @@ const phoneHref = `/resume?title=${variant.slug}&${phone ? 'phone=0' : 'phone'}`
 			box-shadow: none;
 		}
 
-		.palette {
+		.palette,
+		.see-work {
 			display: none;
 		}
 	}
