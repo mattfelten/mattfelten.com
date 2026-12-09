@@ -32,9 +32,11 @@ interface Props {
 	phone?: string;
 	/** Query string to keep on the variant links, e.g. "phone" */
 	keepQuery?: string;
+	/** Path the resume is served at: /resume or /r/<token> */
+	basePath?: string;
 }
 
-const { variant, phone, keepQuery } = Astro.props;
+const { variant, phone, keepQuery, basePath = '/resume' } = Astro.props;
 const { featured, previousCompanies } = await getRoles();
 const jobs = await Promise.all(
 	featured.map(async role => ({
@@ -47,9 +49,9 @@ const hrefFor = (v: ResumeVariant) => {
 	const query = new URLSearchParams(keepQuery);
 	query.set('title', v.slug);
 	// URLSearchParams writes a bare flag as "phone=": drop the "=" for tidiness
-	return `/resume?${query.toString().replace(/=(?=&|$)/g, '')}`;
+	return `${basePath}?${query.toString().replace(/=(?=&|$)/g, '')}`;
 };
-const phoneHref = `/resume?title=${variant.slug}&${phone ? 'phone=0' : 'phone'}`;
+const phoneHref = `${basePath}?title=${variant.slug}&${phone ? 'phone=0' : 'phone'}`;
 ---
 
 <html lang="en">

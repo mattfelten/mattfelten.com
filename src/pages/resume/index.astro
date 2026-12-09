@@ -4,42 +4,23 @@
  * meta tag). Rendered on request so the phone number is only ever sent when
  * someone asks for it.
  *
+ * Once RESUME_TOKEN is set, this route 404s and the resume moves to
+ * /r/<token> (src/pages/r/[token].astro). See src/resume/page.ts for flags.
+ *
  *   ?title=<slug>   pick the headline role (see `variants` in src/resume/resume.ts)
  *   ?phone          show the phone number; ?phone=0 hides it
- *
- * Build flags (Netlify environment variables):
- *   RESUME_PHONE       the number itself, e.g. "(555) 555-5555". Never in git.
- *   RESUME_SHOW_PHONE  "true" to show the phone by default
- *   RESUME_TITLE       default title slug, e.g. "designer"
  */
 
-import { defaultVariant, variants } from '../../resume/resume';
+import { env, resumeProps, setPrivateHeaders } from '../../resume/page';
 import Resume from '../../resume/Resume.astro';
 
 export const prerender = false;
 
-const env = (key: string): string | undefined =>
-	import.meta.env[key] || process.env[key] || undefined;
+if (env('RESUME_TOKEN')) {
+	return new Response('Not found', { status: 404 });
+}
 
-const flag = (value: string | null | undefined) =>
-	value != null && !['0', 'false', 'no', 'off'].includes(value.toLowerCase());
-
-const params = Astro.url.searchParams;
-
-const titleSlug = params.get('title') ?? env('RESUME_TITLE');
-const variant = variants.find(v => v.slug === titleSlug) ?? defaultVariant;
-
-const showPhone = params.has('phone')
-	? flag(params.get('phone'))
-	: flag(env('RESUME_SHOW_PHONE') ?? null);
-const phone = showPhone ? env('RESUME_PHONE') : undefined;
-
-Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow');
-Astro.response.headers.set('Referrer-Policy', 'no-referrer');
-// Responses differ by query string and may carry the phone: keep them out of shared caches.
-Astro.response.headers.set('Cache-Control', 'private, no-store');
-
-const keepQuery = params.has('phone') ? `phone=${params.get('phone')}` : '';
+setPrivateHeaders(Astro);
 ---
 
-<Resume variant={variant} phone={phone} keepQuery={keepQuery} />
+<Resume {...resumeProps(Astro, '/resume')} />

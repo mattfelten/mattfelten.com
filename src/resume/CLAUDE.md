@@ -14,7 +14,8 @@ The resume is a single printed page. Every change (new job, new bullet, longer t
 | How many jobs show in full | `FULL_ROLES` in `src/resume/resume.ts`. The newest N roles show in full; the rest are listed by company in the "Previous ten years…" line. N is "as many as fit on one page". |
 | Name, tagline, contact, title variants | `src/resume/resume.ts` |
 | Layout and styles | `src/resume/Resume.astro` |
-| Route, URL params, headers | `src/pages/resume/index.astro` |
+| Routes | `src/pages/resume/index.astro` (`/resume`) and `src/pages/r/[token].astro` (`/r/<token>`) |
+| URL params, env flags, headers | `src/resume/page.ts` |
 
 This file lives in `src/resume/`, not `src/pages/resume/`, because Astro publishes any `.md` file under `src/pages/` as a page.
 
@@ -75,12 +76,14 @@ By hand: open `/resume?phone` in Chrome, press Cmd-P, and check the preview says
 - **Screen-only UI never prints:** the Cmd-K palette and the "See my work" button are hidden in `@media print`.
 - **Bullets come from MDX**, so their styles use `:global(ul)` / `:global(li)` inside `.bullets`.
 - **Phone number is never committed.** It comes from the `RESUME_PHONE` Netlify env var and only renders with `?phone` (or `RESUME_SHOW_PHONE=true`). The page renders on request (`prerender = false`) so it isn't sent otherwise.
-- **Unlisted and unindexable:** nothing links to `/resume`, and it sends `X-Robots-Tag: noindex, nofollow` plus a robots meta tag. Don't add it to nav or a sitemap.
+- **Unlisted and unindexable:** nothing links to it, and it sends `X-Robots-Tag: noindex, nofollow`, `Referrer-Policy: no-referrer` and a robots meta tag. Don't add it to nav, a sitemap or robots.txt (listing it there advertises the path).
+- **Unguessable URL:** set the `RESUME_TOKEN` Netlify env var and the resume moves to `/r/<token>`; `/resume` then returns 404. The repo is public, so the token must never be committed. Change the token and redeploy to kill old links. With no token set, `/resume` works as before.
 - **Font is the regular site Nudica.** Glyphs sit about 1pt higher than Figma draws them. That's accepted; don't add metric overrides back.
 
 ## Deliberate differences from Figma
 
 - Figma uses Manrope on a few date and title layers by accident; this uses Nudica throughout.
 - The name is Nudica Medium: Figma asks for SemiBold, which isn't installed there, so Figma shows Medium.
-- One bullet still says "X% increase in adoption": a placeholder from Figma, marked TODO in `src/content/roles/2022-mission.mdx`.
+- Mission Cloud (2022) drops the Figma bullet with the "X% increase in adoption" placeholder, to make room for Sublime Security.
+- Five roles show in full (Figma shows four), so ServiceTitan stays on the page after Sublime Security was added.
 - The Phuse's dates in `2010-thephuse.mdx` were inferred from the gap in the history. Confirm them if they ever get displayed.

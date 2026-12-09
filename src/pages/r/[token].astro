@@ -1,0 +1,22 @@
+---
+/**
+ * /r/<token>: the resume at an unguessable URL. The token comes from the
+ * RESUME_TOKEN Netlify env var, so the URL is never in this (public) repo.
+ * Any other token, or no RESUME_TOKEN at all, is a 404. Rotate the token to
+ * kill old links. Same query params as /resume (?title=, ?phone).
+ */
+
+import { env, resumeProps, setPrivateHeaders } from '../../resume/page';
+import Resume from '../../resume/Resume.astro';
+
+export const prerender = false;
+
+const token = env('RESUME_TOKEN');
+if (!token || Astro.params.token !== token) {
+	return new Response('Not found', { status: 404 });
+}
+
+setPrivateHeaders(Astro);
+---
+
+<Resume {...resumeProps(Astro, `/r/${token}`)} />

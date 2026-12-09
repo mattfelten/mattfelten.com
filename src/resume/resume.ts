@@ -79,7 +79,7 @@ export const formatAdditionalRoles = (count: number) =>
  * one printed page: raise it only if the PDF still comes out as one page
  * (see src/resume/CLAUDE.md).
  */
-export const FULL_ROLES = 4;
+export const FULL_ROLES = 5;
 
 /** All roles, newest first, split into the ones shown in full and the rest. */
 export const getRoles = async () => {

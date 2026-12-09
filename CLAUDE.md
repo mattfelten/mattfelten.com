@@ -34,7 +34,7 @@ Schemas are defined in `src/content/config.ts`.
 
 ### Resume
 
-`/resume` is a one-page, print-to-PDF resume built 1:1 from Figma: unlisted, unindexable, phone number off by default. Job history comes from the `roles` collection. Before changing it, read `src/resume/CLAUDE.md`.
+`/resume` is a one-page, print-to-PDF resume built 1:1 from Figma: unlisted, unindexable, phone number off by default, and at `/r/<RESUME_TOKEN>` once that env var is set. Job history comes from the `roles` collection. Before changing it, read `src/resume/CLAUDE.md`.
 
 ### Decks
 
