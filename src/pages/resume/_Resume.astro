@@ -13,11 +13,14 @@ import favicons from '@layouts/favicon.html?raw';
 
 import '@assets/fonts/nudica.css';
 
+import { render } from 'astro:content';
+
 import {
 	contact,
-	jobs,
+	formatAdditionalRoles,
+	formatDates,
+	getRoles,
 	name,
-	previousCompanies,
 	tagline,
 	variants,
 	type ResumeVariant,
@@ -32,6 +35,13 @@ interface Props {
 }
 
 const { variant, phone, keepQuery } = Astro.props;
+const { featured, previousCompanies } = await getRoles();
+const jobs = await Promise.all(
+	featured.map(async role => ({
+		...role.data,
+		Content: (await render(role)).Content,
+	})),
+);
 const title = `${name} Resume (${variant.role})`;
 const hrefFor = (v: ResumeVariant) => {
 	const query = new URLSearchParams(keepQuery);
@@ -87,26 +97,26 @@ const phoneHref = `/resume?title=${variant.slug}&${phone ? 'phone=0' : 'phone'}`
 				<h2 id="experience-heading">Experience</h2>
 				<ol class="jobs">
 					{
-						jobs.map(job => (
+						jobs.map(({ Content, ...job }) => (
 							<li class="job">
 								<div class="job-meta">
 									<p class="company">{job.company}</p>
-									<p class="dates">{job.dates}</p>
+									<p class="dates">{formatDates(job)}</p>
 								</div>
 								<div class="job-body">
 									<div class="title-row">
-										<h3 class="title">{job.title}</h3>
-										{job.badge && (
+										<h3 class="title">{job.role}</h3>
+										{job.additionalRoles && (
 											<span class="badge">
-												{job.badge}
+												{formatAdditionalRoles(
+													job.additionalRoles,
+												)}
 											</span>
 										)}
 									</div>
-									<ul class="bullets">
-										{job.bullets.map(bullet => (
-											<li>{bullet}</li>
-										))}
-									</ul>
+									<div class="bullets">
+										<Content />
+									</div>
 								</div>
 							</li>
 						))
@@ -589,22 +599,29 @@ const phoneHref = `/resume?title=${variant.slug}&${phone ? 'phone=0' : 'phone'}`
 		white-space: nowrap;
 	}
 
+	/* Bullets come from the role's MDX body, so target its markup globally */
 	.bullets {
-		display: flex;
-		flex-direction: column;
-		gap: calc(4 * var(--u));
 		font-size: calc(10 * var(--u));
 		line-height: calc(12 * var(--u));
 		font-weight: 400;
 		color: var(--default);
 	}
 
-	.bullets li {
+	.bullets :global(ul) {
+		display: flex;
+		flex-direction: column;
+		gap: calc(4 * var(--u));
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.bullets :global(li) {
 		position: relative;
 		padding-left: calc(15 * var(--u));
 	}
 
-	.bullets li::before {
+	.bullets :global(li)::before {
 		content: '';
 		position: absolute;
 		top: calc(5.25 * var(--u));

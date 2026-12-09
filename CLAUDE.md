@@ -21,7 +21,7 @@ Content lives in `src/content/` and uses Astro's Content Collections API with Zo
 - **work/** - Case studies (MDX with cover images, `featured` flag for homepage)
 - **projects/** - External project links with descriptions
 - **posts/** - Blog articles (Markdown)
-- **roles/** - Work history entries
+- **roles/** - Work history entries (also the source for /resume)
 - **speaking/** - Speaking engagements with redirect URLs
 
 Schemas are defined in `src/content/config.ts`.
@@ -39,6 +39,7 @@ Schemas are defined in `src/content/config.ts`.
 - Follows the OS light/dark setting on screen (`@media screen and (prefers-color-scheme: dark)`); print always uses the light palette.
 - On screen the resume floats on a full-width canvas (no page frame); a "See my work" button below it links home and never prints.
 - No visible controls: a hidden Cmd-K / Ctrl-K palette switches title, toggles the phone and prints to PDF. It just navigates to the URL params below.
+- Job history comes from the `roles` collection: `resume: true` shows a role in full (bullets = its MDX body, `additionalRoles` = the pill); every other role is listed by company at the bottom. Tagline, contact and variants live in `src/pages/resume/_resume.ts`.
 - `?title=<slug>` swaps the headline role (`variants` in `src/pages/resume/_resume.ts`); `?phone` shows the phone, `?phone=0` hides it.
 - Netlify env vars: `RESUME_PHONE` (the number, never committed), `RESUME_SHOW_PHONE=true` (phone on by default), `RESUME_TITLE` (default title slug).
 
