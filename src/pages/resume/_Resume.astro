@@ -11,7 +11,7 @@
 
 import favicons from '@layouts/favicon.html?raw';
 
-import '@assets/fonts/nudica-resume.css';
+import '@assets/fonts/nudica.css';
 
 import {
 	contact,
@@ -321,7 +321,7 @@ const phoneHref = `/resume?title=${variant.slug}&${phone ? 'phone=0' : 'phone'}`
 		padding: 48px 24px 96px;
 		background: var(--paper);
 		font-family:
-			'Nudica Resume Auto',
+			Nudica,
 			-apple-system,
 			system-ui,
 			BlinkMacSystemFont,
@@ -361,15 +361,6 @@ const phoneHref = `/resume?title=${variant.slug}&${phone ? 'phone=0' : 'phone'}`
 	a {
 		color: inherit;
 		text-decoration: none;
-	}
-
-	/* ---------- screen-only UI ---------- */
-	/* The resume body uses 'Nudica Resume Auto', whose metrics push glyphs
-	   down to match Figma. UI controls use the plain hhea metrics so their
-	   text sits centered. */
-	.palette,
-	.see-work {
-		font-family: 'Nudica Resume', sans-serif;
 	}
 
 	/* ---------- options palette (Cmd-K, screen only) ---------- */
@@ -419,7 +410,8 @@ const phoneHref = `/resume?title=${variant.slug}&${phone ? 'phone=0' : 'phone'}`
 		justify-content: space-between;
 		gap: 12px;
 		width: 100%;
-		padding: 8px 10px;
+		/* 1px more on top optically centers the text */
+		padding: 9px 10px 7px;
 		border: 0;
 		border-radius: 8px;
 		background: none;
@@ -484,14 +476,6 @@ const phoneHref = `/resume?title=${variant.slug}&${phone ? 'phone=0' : 'phone'}`
 		   Figma renders Medium. Match what the design actually shows. */
 		font-weight: 500;
 		color: var(--strong);
-		/* Figma draws this with a fallback face that sits lower */
-		position: relative;
-		top: calc(1.25 * var(--u));
-	}
-
-	.name,
-	.tagline {
-		font-family: 'Nudica Resume', sans-serif;
 	}
 
 	.tagline {
