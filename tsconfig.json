@@ -6,8 +6,8 @@
 			"@components/*": ["src/components/*"],
 			"@layouts/*": ["src/layouts/*"],
 			"@sections/*": ["src/sections/*"],
-			"@decks": ["src/pages/decks/_shared/index.ts"],
-			"@decks/*": ["src/pages/decks/_shared/*"]
+			"@decks": ["src/decks/index.ts"],
+			"@decks/*": ["src/decks/*"]
 		},
 		"strictNullChecks": true // Note: Not needed if you extend "astro/tsconfigs/strict" or "astro/tsconfigs/strictest"
 	},

@@ -63,6 +63,12 @@ The `body` is parsed with `marked` before `set:html` in `src/pages/newsletter/[s
 
 `BUTTONDOWN_TOKEN` env var is required at build. Without it, `getStaticPaths()` returns `[]` and no newsletter routes are emitted.
 
+### Decks
+
+Private, unlisted Reveal.js presentations. Routes live in `src/pages/decks/<date>-<slug>/`; shared shell and templates live in `src/decks/` (alias `@decks`). **Before working on any deck, read `src/decks/CLAUDE.md`** for the conventions, templates, and how to plan a deck.
+
+Never put a `CLAUDE.md` or any other `.md` notes file under `src/pages/`: Astro publishes every `.md` there as a public route.
+
 ### Server Actions
 
 Newsletter subscription handled via server action in `src/actions/index.ts` using Buttondown API.
