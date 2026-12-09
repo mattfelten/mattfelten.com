@@ -82,5 +82,6 @@ By hand: open `/resume?phone` in Chrome, press Cmd-P, and check the preview says
 
 - Figma uses Manrope on a few date and title layers by accident; this uses Nudica throughout.
 - The name is Nudica Medium: Figma asks for SemiBold, which isn't installed there, so Figma shows Medium.
-- One bullet still says "X% increase in adoption": a placeholder from Figma, marked TODO in `src/content/roles/2022-mission.mdx`.
+- Mission Cloud (2022) drops the Figma bullet with the "X% increase in adoption" placeholder, to make room for Sublime Security.
+- Five roles show in full (Figma shows four), so ServiceTitan stays on the page after Sublime Security was added.
 - The Phuse's dates in `2010-thephuse.mdx` were inferred from the gap in the history. Confirm them if they ever get displayed.
