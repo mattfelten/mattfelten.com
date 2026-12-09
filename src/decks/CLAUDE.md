@@ -1,11 +1,13 @@
-# CLAUDE.md — decks/
+# CLAUDE.md: decks
 
-Guidance for any Claude session working inside `src/pages/decks/`.
+Guidance for any Claude session working on decks: the shared code in
+`src/decks/` and the deck routes in `src/pages/decks/`.
 
 This file lives in `src/decks/`, not `src/pages/decks/`, because Astro
 publishes every `.md` file under `src/pages/` as a public page. Keep notes
 for decks (and any other `.md` that isn't a page) out of `src/pages/`, or
-prefix the file name with `_` so Astro skips it.
+prefix the file name with `_` so Astro skips it. (A `_CLAUDE.md` would not
+load as Claude guidance, so this file can't take that route.)
 
 ## What this is
 
@@ -19,22 +21,24 @@ URL pattern: `/decks/<folder-name>`.
 ## Folder layout
 
 ```
+src/decks/                            # Cross-deck infrastructure (not routed)
+├── CLAUDE.md                         # This file
+├── DeckShell.astro                   # HTML shell, fonts, popup script, dotted-grid CSS
+├── Deck.astro                        # Reveal config + init, accepts a `title` prop
+│                                     # that flows to slides via Astro.locals.deckTitle
+├── index.ts                          # Barrel: DeckShell, Deck, and every template
+└── templates/                        # Rendering primitives (layouts with no content)
+    ├── Slide.astro                   # Base primitive — every typed layout wraps this
+    ├── TocSlide.astro
+    ├── TitleSlide.astro
+    ├── TextBlockSlide.astro          # Grid of title+body text blocks (1/2/3 cols)
+    ├── CardGridSlide.astro           # 2x2 stats cards
+    ├── ImageSlide.astro              # centered image, constrained to padded body
+    ├── BleedImage.astro              # absolute-positioned image, touches slide edge(s)
+    ├── Card.astro                    # primitive used by CardGridSlide
+    └── CardGrid.astro
+
 src/pages/decks/
-├── _shared/                          # Cross-deck infrastructure
-│   ├── DeckShell.astro               # HTML shell, fonts, popup script, dotted-grid CSS
-│   ├── Deck.astro                    # Reveal config + init, accepts a `title` prop
-│   │                                 # that flows to slides via Astro.locals.deckTitle
-│   ├── index.ts                      # Barrel: DeckShell, Deck, and every template
-│   └── templates/                    # Rendering primitives (layouts with no content)
-│       ├── Slide.astro               # Base primitive — every typed layout wraps this
-│       ├── TocSlide.astro
-│       ├── TitleSlide.astro
-│       ├── TextBlockSlide.astro      # Grid of title+body text blocks (1/2/3 cols)
-│       ├── CardGridSlide.astro       # 2x2 stats cards
-│       ├── ImageSlide.astro          # centered image, constrained to padded body
-│       ├── BleedImage.astro          # absolute-positioned image, touches slide edge(s)
-│       ├── Card.astro                # primitive used by CardGridSlide
-│       └── CardGrid.astro
 └── <date>-<name>/                    # One deck. URL = /decks/<date>-<name>
     ├── index.astro                   # Route. Imports slides + composes order
     ├── images/                       # All assets. Frozen with the deck
@@ -47,12 +51,12 @@ src/pages/decks/
 
 Path aliases (tsconfig.json):
 
-- `@decks` → `_shared/index.ts` — the barrel
-- `@decks/*` → `_shared/*` — e.g. `@decks/templates/Slide.astro`
+- `@decks` → `src/decks/index.ts` — the barrel
+- `@decks/*` → `src/decks/*` — e.g. `@decks/templates/Slide.astro`
 
 ## The Slide primitive
 
-`_shared/templates/Slide.astro` is the canonical wrapper. Every typed layout
+`src/decks/templates/Slide.astro` is the canonical wrapper. Every typed layout
 composes it. Direct use is fine when content doesn't fit a typed layout.
 
 Props:
@@ -110,7 +114,7 @@ or hero, not when its content needs to be readable.
 
 ## BleedImage
 
-`_shared/templates/BleedImage.astro` is the absolute-positioned image
+`src/decks/templates/BleedImage.astro` is the absolute-positioned image
 primitive. Drop it inside any `<Slide>` — Slide's section is `relative`,
 so this anchors to the slide boundary, not the padded content area.
 
@@ -137,7 +141,7 @@ Behavior:
 
 ## Card
 
-`_shared/templates/Card.astro` is the rounded stat-card primitive used
+`src/decks/templates/Card.astro` is the rounded stat-card primitive used
 by `CardGridSlide` and standalone in deck-specific layouts (Anvil
 Project Context, CL What Shipped, Atlas, Anvil Design System).
 
@@ -152,7 +156,7 @@ Props:
 
 ## TocSlide
 
-`_shared/templates/TocSlide.astro` renders the section list.
+`src/decks/templates/TocSlide.astro` renders the section list.
 
 Props:
 
@@ -164,7 +168,7 @@ Props:
 
 ## TextBlockSlide
 
-`_shared/templates/TextBlockSlide.astro` renders a grid of `title + body`
+`src/decks/templates/TextBlockSlide.astro` renders a grid of `title + body`
 text blocks. Use it for principles, topic lists, anything where each cell
 is a labeled chunk of explanatory text.
 
@@ -417,7 +421,7 @@ imports accordingly.
 
 ## Freezing principle
 
-Each deck owns its content and assets. The shared `_shared/templates/`
+Each deck owns its content and assets. The shared `src/decks/templates/`
 are rendering primitives only. If a template changes, every deck's
 visual will shift, but content stays put. If you need to lock visual too
 for a specific deck, copy the template into that deck's folder and edit.
