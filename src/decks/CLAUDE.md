@@ -1,15 +1,13 @@
 # CLAUDE.md: decks
 
 Guidance for any Claude session working on decks: the shared code in
-`src/decks/` and the deck routes in `src/pages/decks/`. This file lives
-outside `src/pages/` on purpose. Astro turns every `.md` under
-`src/pages/` into a public route, so never put a CLAUDE.md (or any
-notes file) there.
+`src/decks/` and the deck routes in `src/pages/decks/`.
 
 This file lives in `src/decks/`, not `src/pages/decks/`, because Astro
 publishes every `.md` file under `src/pages/` as a public page. Keep notes
 for decks (and any other `.md` that isn't a page) out of `src/pages/`, or
-prefix the file name with `_` so Astro skips it.
+prefix the file name with `_` so Astro skips it. (A `_CLAUDE.md` would not
+load as Claude guidance, so this file can't take that route.)
 
 ## What this is
 
