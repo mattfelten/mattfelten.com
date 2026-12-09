@@ -57,6 +57,8 @@ export const collections = {
 		}),
 		schema: z.object({
 			acquired: z.string().optional(),
+			/** Pill on the resume, e.g. 1 → "1 additional role" */
+			additionalRoles: z.number().int().positive().optional(),
 			company: z.string(),
 			description: z.string().optional(),
 			end: z.date().optional(),

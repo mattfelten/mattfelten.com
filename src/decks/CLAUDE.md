@@ -2,6 +2,11 @@
 
 Guidance for any Claude session working inside `src/pages/decks/`.
 
+This file lives in `src/decks/`, not `src/pages/decks/`, because Astro
+publishes every `.md` file under `src/pages/` as a public page. Keep notes
+for decks (and any other `.md` that isn't a page) out of `src/pages/`, or
+prefix the file name with `_` so Astro skips it.
+
 ## What this is
 
 Private, unlisted presentations rendered with Reveal.js 6 via vanilla init.
