@@ -10,6 +10,8 @@
 
 import { getCollection, type CollectionEntry } from 'astro:content';
 
+import variantList from './variants.json';
+
 export type ResumeVariant = {
 	slug: string;
 	/** Shown in the tagline: "<role> based in Los Angeles..." */
@@ -18,18 +20,13 @@ export type ResumeVariant = {
 	headerGap?: number;
 };
 
-/** Shown at /resume unless ?title=<slug> or RESUME_TITLE picks another. */
-export const defaultVariant: ResumeVariant = {
-	slug: 'design-leader',
-	role: 'Design Leader',
-};
-
-export const variants: ResumeVariant[] = [
-	defaultVariant,
-	{ slug: 'designer', role: 'Designer', headerGap: 72 },
-	{ slug: 'design-engineer', role: 'Design Engineer' },
-	{ slug: 'frontend-engineer', role: 'Frontend Engineer' },
-];
+/**
+ * Title variants live in variants.json so the PDF build script
+ * (scripts/resume-pdfs.mjs) can read the same list. The first one is the
+ * default, shown at /resume unless ?title=<slug> or RESUME_TITLE picks another.
+ */
+export const variants: ResumeVariant[] = variantList;
+export const defaultVariant: ResumeVariant = variants[0];
 
 export const name = 'Matt Felten';
 
