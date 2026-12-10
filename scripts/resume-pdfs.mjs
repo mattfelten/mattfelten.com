@@ -13,15 +13,13 @@
 import { spawn } from 'node:child_process';
 import { mkdir, writeFile } from 'node:fs/promises';
 
+import { resumeTitles } from '../src/data/titles.mjs';
+
 const PORT = 4329;
 const BASE = `http://localhost:${PORT}`;
 const OUT = new URL('../public/resume/', import.meta.url);
-const VARIANTS = [
-	'design-leader',
-	'designer',
-	'design-engineer',
-	'frontend-engineer',
-];
+// Same list the resume uses (src/data/titles.json)
+const VARIANTS = resumeTitles.map(title => title.slug);
 
 const waitFor = async (url, timeoutMs = 90_000) => {
 	const start = Date.now();

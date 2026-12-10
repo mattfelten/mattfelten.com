@@ -10,26 +10,21 @@
 
 import { getCollection, type CollectionEntry } from 'astro:content';
 
+import { resumeTitles } from '../data/titles.mjs';
+
 export type ResumeVariant = {
 	slug: string;
 	/** Shown in the tagline: "<role> based in Los Angeles..." */
 	role: string;
-	/** Gap between the intro and contact columns, in Figma units. */
-	headerGap?: number;
 };
 
-/** Shown at /resume unless ?title=<slug> or RESUME_TITLE picks another. */
-export const defaultVariant: ResumeVariant = {
-	slug: 'design-leader',
-	role: 'Design Leader',
-};
-
-export const variants: ResumeVariant[] = [
-	defaultVariant,
-	{ slug: 'designer', role: 'Designer', headerGap: 72 },
-	{ slug: 'design-engineer', role: 'Design Engineer' },
-	{ slug: 'frontend-engineer', role: 'Frontend Engineer' },
-];
+/**
+ * Title variants come from the site-wide list in src/data/titles.json. The
+ * first is the default, shown at /resume unless ?title=<slug> or
+ * RESUME_TITLE picks another.
+ */
+export const variants: ResumeVariant[] = resumeTitles;
+export const defaultVariant: ResumeVariant = variants[0];
 
 export const name = 'Matt Felten';
 
