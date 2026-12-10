@@ -1,0 +1,7 @@
+[
+	{ "title": "Design Leader", "resume": true, "homepage": false },
+	{ "title": "Designer", "resume": true, "homepage": true },
+	{ "title": "Design Engineer", "resume": true, "homepage": true },
+	{ "title": "Frontend Engineer", "resume": true, "homepage": true },
+	{ "title": "Technologist", "resume": false, "homepage": true }
+]

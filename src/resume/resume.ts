@@ -10,22 +10,20 @@
 
 import { getCollection, type CollectionEntry } from 'astro:content';
 
-import variantList from './variants.json';
+import { resumeTitles } from '../data/titles.mjs';
 
 export type ResumeVariant = {
 	slug: string;
 	/** Shown in the tagline: "<role> based in Los Angeles..." */
 	role: string;
-	/** Gap between the intro and contact columns, in Figma units. */
-	headerGap?: number;
 };
 
 /**
- * Title variants live in variants.json so the PDF build script
- * (scripts/resume-pdfs.mjs) can read the same list. The first one is the
- * default, shown at /resume unless ?title=<slug> or RESUME_TITLE picks another.
+ * Title variants come from the site-wide list in src/data/titles.json (the
+ * titles marked `resume`). The first is the default, shown at /resume unless
+ * ?title=<slug> or RESUME_TITLE picks another.
  */
-export const variants: ResumeVariant[] = variantList;
+export const variants: ResumeVariant[] = resumeTitles;
 export const defaultVariant: ResumeVariant = variants[0];
 
 export const name = 'Matt Felten';

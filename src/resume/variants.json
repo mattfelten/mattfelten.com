@@ -1,6 +1,0 @@
-[
-	{ "slug": "design-leader", "role": "Design Leader" },
-	{ "slug": "designer", "role": "Designer", "headerGap": 72 },
-	{ "slug": "design-engineer", "role": "Design Engineer" },
-	{ "slug": "frontend-engineer", "role": "Frontend Engineer" }
-]

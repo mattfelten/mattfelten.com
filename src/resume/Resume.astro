@@ -63,10 +63,7 @@ const phoneHref = `/resume?title=${variant.slug}&${phone ? 'phone=0' : 'phone'}`
 	</head>
 	<body>
 		<main class="sheet">
-			<header
-				class="masthead"
-				style={`--header-gap: ${variant.headerGap ?? 88}`}
-			>
+			<header class="masthead">
 				<div class="intro">
 					<h1 class="name">
 						<a href={contact.websiteUrl}>{name}</a>
@@ -468,7 +465,7 @@ const phoneHref = `/resume?title=${variant.slug}&${phone ? 'phone=0' : 'phone'}`
 	.masthead {
 		display: flex;
 		align-items: center;
-		gap: calc(var(--header-gap) * var(--u));
+		gap: calc(88 * var(--u));
 	}
 
 	.intro {
