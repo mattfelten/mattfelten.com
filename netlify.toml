@@ -22,3 +22,9 @@
   from = "/posts/:year-:month-:day-:slug"
   to = "/articles/:slug"
   status = 301
+
+# Resume PDFs (generated at build by scripts/resume-pdfs.mjs): keep out of search.
+[[headers]]
+  for = "/resume/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
