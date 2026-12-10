@@ -12,7 +12,7 @@ The resume is a single printed page. Every change (new job, new bullet, longer t
 | --- | --- |
 | Job history (company, title, dates, bullets) | `src/content/roles/*.mdx`, one file per job. Bullets are the MDX body (a Markdown list). `additionalRoles: N` adds the "N additional roles" pill. |
 | How many jobs show in full | `FULL_ROLES` in `src/resume/resume.ts`. The newest N roles show in full; the rest are listed by company in the "Previous ten years…" line. N is "as many as fit on one page". |
-| Title variants (first is the default) | `src/data/titles.json`, titles with `"resume": true`. The same list drives the homepage typewriter (`"homepage": true`) and the PDF script. |
+| Title variants (first is the default) | `src/data/titles.json`. The same list drives the homepage typewriter and the PDF script. |
 | Name, tagline, contact | `src/resume/resume.ts` |
 | Layout and styles | `src/resume/Resume.astro` |
 | Route, URL params, headers | `src/pages/resume/index.astro` |
@@ -24,7 +24,7 @@ This file lives in `src/resume/`, not `src/pages/resume/`, because Astro publish
 - **New job:** add `src/content/roles/YYYY-company.mdx` with `company`, `role`, `start` (and `end` once it ends), plus a bullet list body. The oldest full role drops to the "previous" line on its own. Then check one page.
 - **Title or bullets changed:** edit that role's file. Then check one page.
 - **Dates:** `start`/`end` are dates (`2025-06-02`). They render as "June 2025 - Present" with AP-style months (Jan, Feb, Mar, Apr, May, June, July, Aug, Sept, Oct, Nov, Dec). The month shown is the month of the date, so an end date of `2022-02-01` reads "Feb 2022"; use the last day of the month you actually left.
-- **New title variant:** add it to `src/data/titles.json` with `"resume": true`. The slug is the title, kebab-cased. The PDF build picks it up automatically. Check that its tagline still wraps to two lines.
+- **New title variant:** add it to `src/data/titles.json`. The slug is the title, kebab-cased. The PDF build picks it up automatically. Check that its tagline still wraps to two lines.
 
 ## Checking one page
 
@@ -39,9 +39,9 @@ Then print each variant to PDF and confirm one page. With Playwright:
 ```js
 // node check-one-page.js  (Playwright must be installed)
 const { chromium } = require('playwright');
-const titles = require('./src/data/titles.json')
-	.filter(t => t.resume)
-	.map(t => t.title.toLowerCase().replace(/\s+/g, '-'));
+const titles = require('./src/data/titles.json').map(t =>
+	t.toLowerCase().replace(/\s+/g, '-'),
+);
 (async () => {
 	const browser = await chromium.launch();
 	const page = await browser.newPage();

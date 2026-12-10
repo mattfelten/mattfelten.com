@@ -19,9 +19,9 @@ export type ResumeVariant = {
 };
 
 /**
- * Title variants come from the site-wide list in src/data/titles.json (the
- * titles marked `resume`). The first is the default, shown at /resume unless
- * ?title=<slug> or RESUME_TITLE picks another.
+ * Title variants come from the site-wide list in src/data/titles.json. The
+ * first is the default, shown at /resume unless ?title=<slug> or
+ * RESUME_TITLE picks another.
  */
 export const variants: ResumeVariant[] = resumeTitles;
 export const defaultVariant: ResumeVariant = variants[0];
